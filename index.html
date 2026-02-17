@@ -1,0 +1,155 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Chúc Mừng Năm Mới</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial, sans-serif;
+
+    background: url("https://th.bing.com/th/id/OIP.v5b0pbOPnRIrSrPiDT-OoAHaE8?c=7&pid=1.7")
+        no-repeat center center fixed;
+    background-size: cover;
+    overflow: hidden;
+}
+
+/* lì xì rơi */
+.lixi {
+    position: fixed;
+    top: -50px;
+    font-size: 28px;
+    animation: fall linear forwards;
+}
+
+@keyframes fall {
+    to { transform: translateY(110vh) rotate(360deg); }
+}
+
+/* CARD TẾT STYLE */
+.card {
+    backdrop-filter: blur(10px);
+    background: rgba(255, 245, 230, 0.85);
+    border: 4px solid #ff3b3b;
+    padding: 36px;
+    border-radius: 24px;
+    text-align: center;
+    box-shadow: 0 0 40px rgba(255,0,0,0.35);
+    max-width: 520px;
+    position: relative;
+}
+
+/* viền vàng góc */
+.card:before {
+    content: "🧧";
+    position: absolute;
+    font-size: 28px;
+    top: -14px;
+    left: -10px;
+}
+
+.card:after {
+    content: "🧧";
+    position: absolute;
+    font-size: 28px;
+    bottom: -14px;
+    right: -10px;
+}
+
+/* ảnh anime chỉ tay */
+.anime {
+    width: 150px;
+    margin-bottom: 10px;
+    animation: point 1s infinite;
+}
+
+@keyframes point {
+    0% { transform: translateX(0); }
+    50% { transform: translateX(10px); }
+    100% { transform: translateX(0); }
+}
+
+/* nút đẹp hơn */
+button {
+    padding: 16px 28px;
+    font-size: 18px;
+    border: none;
+    border-radius: 16px;
+    background: linear-gradient(45deg,#ff0000,#ff8c00);
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 0 18px rgba(255,0,0,0.6);
+}
+
+button:hover {
+    transform: scale(1.12);
+    box-shadow: 0 0 30px rgba(255,0,0,1);
+}
+
+/* lời chúc */
+#message {
+    margin-top: 20px;
+    font-size: 20px;
+    color: #b30000;
+    line-height: 1.6;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.6s;
+}
+
+#message.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <!-- ảnh chibi đeo kính -->
+    <img class="anime"
+    src="https://png.pngtree.com/png-clipart/20230930/original/pngtree-man-wearing-glasses-cartoon-cute-kawaii-anime-illustration-clip-art-character-png-image_13023421.png">
+
+    <h1>🧧 Lì xì online 🧧</h1>
+    <p>Bấm vào đây — có điều muốn nói với bạn nè…</p>
+
+    <button onclick="showMsg()">👉 Bấm vào đây đi Trang 😊</button>
+
+    <div id="message">
+        Chúc mừng năm mới 🌸<br><br>
+        Mong năm nay bạn luôn vui vẻ và được yêu thương thật nhiều.  
+        Mình xin lỗi vì đã từ chối đi chơi làm bạn rỗi.  
+        Nếu bạn cho mình cơ hội, mình muốn bù lại bằng một buổi đi chơi đầu năm 💖  
+        và mình lì xì riêng cho bạn nữa đó… đừng giận nha 😌
+    </div>
+</div>
+
+<script>
+function showMsg() {
+    document.getElementById("message").classList.add("show");
+}
+
+function createLixi() {
+    const el = document.createElement("div");
+    el.className = "lixi";
+    el.innerHTML = "🧧";
+    el.style.left = Math.random()*100 + "vw";
+    el.style.animationDuration = (3 + Math.random()*3) + "s";
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 6000);
+}
+
+setInterval(createLixi, 300);
+</script>
+
+</body>
+</html>
